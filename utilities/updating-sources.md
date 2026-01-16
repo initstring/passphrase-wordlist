@@ -7,30 +7,28 @@ Some of the source files get regular updates. Below is a guide to obtaining thos
 ## IMDB titles
 
 ```
-wget https://datasets.imdbws.com/title.basics.tsv.gz
-gunzip ./title.basics.tsv.gz
-cat title.basics.tsv | awk -F '\t' '{print $3}' > ./imdb-titles-$(date +%Y-%m-%d).txt
-rm title.basics.tsv
+curl https://datasets.imdbws.com/title.basics.tsv.gz \
+    | gunzip \
+    | awk -F '\t' '{print $3}' \
+    > ./imdb-titles-$(date +%Y-%m-%d).txt
 ```
 
 ## Wikipedia article titles & category names
 
 ```
-wget https://dumps.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles-multistream-index.txt.bz2
-gunzip2 ./enwiki-latest-pages-articles-multistream-index.txt.bz2
-cat ./enwiki-latest-pages-articles-multistream-index.txt | cut -d: -f 3 > ./wikipedia-$(date +%Y-%m-%d).txt
-rm enwiki-latest-pages-articles-multistream-index.txt
-
+curl https://dumps.wikimedia.org/enwiki/latest/enwiki-latest-pages-articles-multistream-index.txt.bz2 \
+    | bzip2 \
+    | cut -d: -f 3 \
+    > ./wikipedia-$(date +%Y-%m-%d).txt
 ```
 
 ## Wiktionary titles
 
 ```
-wget https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-all-titles.gz
-gunzip enwiktionary-latest-all-titles.gz
-cat enwiktionary-latest-all-titles | awk -F '\t' '{print $2}' > ./wiktionary-$(date +%Y-%m-%d).txt
-rm enwiktionary-latest-all-titles
-
+curl https://dumps.wikimedia.org/enwiktionary/latest/enwiktionary-latest-all-titles.gz \
+    | gunzip \
+    | awk -F '\t' '{print $2}' \
+    > ./wiktionary-$(date +%Y-%m-%d).txt
 ```
 
 ## Urban Dictionary
@@ -45,18 +43,17 @@ python3 ./main.py --out urban-dictionary-$(date +%Y-%m-%d).txt
 ## Know Your Meme
 
 ```
-python3 /utilities/kym_scrape.py
-mv memes.txt ./know-your-meme-$(date +%Y-%m-%d).txt
+python3 utilities/kym_scrape.py > know-your-meme-$(date +%Y-%m-%d).txt
 ```
 
 ## Global POI dataset
 
 ```
 wget http://download.geonames.org/export/dump/allCountries.zip
-unzip ./allCountries.zip
-cat allCountries.txt | awk -F '\t' '{print $3}' > ./global-poi-$(date +%Y-%m-%d).txt
+unzip -p ./allCountries.zip allCountries.txt \
+    | awk -F '\t' '{print $3}' \
+    > ./global-poi-$(date +%Y-%m-%d).txt
 rm allCountries.zip
-rm allCountries.txt
 ```
 
 ## Billboard charts
